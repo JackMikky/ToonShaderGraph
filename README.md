@@ -18,6 +18,16 @@ A Unity URP Toon Shader demo built with Shader Graph (`Assets/ToonShader.shaderg
   - `UI_Animator.cs` — Drives UI panel show/hide animations on pointer enter/exit
 - `Assets/Animation/` — Character idle and UI panel animation controllers/clips
 
+## Shader Technical Overview
+
+`Assets/ToonShader.shadergraph` adapts the cel-shading pipeline from [Roystan's Unity Toon Shader](https://roystan.net/articles/toon-shader/) to URP Shader Graph:
+
+1. **Directional Lighting & Cel-Shading**: Samples main directional light data via a `MainLightData` Custom Function node, computes the `N · L` dot product (`Normal Vector` · light direction), and passes it through `Smoothstep` to quantize lighting into crisp lit/shadow bands.
+2. **Ambient Lighting**: Adds an `AmbientColor` term so shadowed surfaces retain controllable fill light instead of crushing to pure black.
+3. **Specular Reflections**: Combines `View Direction`, surface normal, and light direction with `Power` (`Glossness`) and `Smoothstep` to produce hard-edged stylized specular highlights.
+4. **Rim Lighting**: Uses `Fresnel Effect` (`View Direction` vs. `Normal Vector`) and `Smoothstep` to highlight mesh silhouettes against the background.
+5. **Outline & Base Color**: Blends `BaseColor` with the shaded lighting terms and supports outline styling (`OutLineWidth`, `OulLineColor`).
+
 ## FreeFlyCamera Controls
 
 - **Toggle Free Camera**: `ESC` (locks/unlocks cursor)
